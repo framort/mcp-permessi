@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Il varco · un assistente AI che chiede il permesso</title>
+<meta name="description" content="Prova nel browser: un assistente AI simulato lavora su un magazzino inventato. Ogni richiesta passa dalle regole del server, chiede conferma e resta nel registro.">
+<link rel="icon" href="icona.svg">
+<link rel="preload" href="font/serif-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<script type="module" src="interfaccia.js"></script>
+</head>
+<body>
+<a class="salta" href="#richieste">Vai alle richieste da provare</a>
+
+<header class="testata">
+  <p class="marchio"><img src="icona.svg" alt="" width="32" height="32"><span><strong>Il varco</strong><span>mcp-permessi</span></span></p>
+  <p class="giorno">Magazzino inventato · giovedì 26 novembre</p>
+  <button type="button" class="tema" id="tema"></button>
+</header>
+
+<main>
+  <div class="apertura">
+    <h1>L’assistente chiede. <span>Il varco decide.</span></h1>
+    <div>
+      <p class="promessa">Un assistente AI può lavorare sui tuoi sistemi senza fare danni, perché chiede il permesso e lascia traccia.</p>
+      <p class="onesta"><strong>Qui l’assistente è simulato</strong>, con risposte preparate. Le regole invece sono quelle del server vero. Dati inventati.</p>
+    </div>
+  </div>
+
+  <fieldset class="chi" id="chi">
+    <legend>Tu sei</legend>
+  </fieldset>
+
+  <noscript><p class="senza">Per provare la pagina serve JavaScript.</p></noscript>
+
+  <div class="banco">
+    <section class="varco" id="varco" aria-labelledby="titolo-varco">
+      <h2 class="solo-lettore" id="titolo-varco">Il varco</h2>
+      <div class="esito">
+        <p class="verdetto" id="verdetto">…</p>
+        <p class="richiesta" id="richiesta"></p>
+      </div>
+      <ol class="filo" id="filo"></ol>
+      <p class="perche" id="perche"></p>
+    </section>
+
+    <div class="corsia">
+    <section class="dialogo" aria-labelledby="titolo-dialogo">
+      <h2 id="titolo-dialogo">Conversazione <span>assistente simulato</span></h2>
+      <div class="richieste" id="richieste" tabindex="-1">
+        <h3>Tocca una richiesta</h3>
+        <div class="bottoni" id="bottoni"></div>
+      </div>
+      <div class="messaggi" id="messaggi" tabindex="0" role="region" aria-label="Messaggi"></div>
+    </section>
+    </div>
+
+    <section class="magazzino" aria-labelledby="titolo-magazzino">
+      <h2 id="titolo-magazzino">Il magazzino <span>adesso</span></h2>
+      <table id="giacenze"></table>
+    </section>
+
+    <section class="registro" aria-labelledby="titolo-registro">
+      <div class="testa-registro">
+        <h2 id="titolo-registro">Il registro</h2>
+        <p>Ogni richiesta lascia una riga, anche quelle respinte. Si scrive prima di eseguire.</p>
+        <p class="conta" id="conta"></p>
+      </div>
+      <table id="righe" role="table" aria-labelledby="titolo-registro"></table>
+      <div class="sotto-registro">
+        <button type="button" class="quieto" id="tutte"></button>
+        <button type="button" class="quieto" id="ricomincia">Ricomincia da capo</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p class="invito">Vuoi un assistente così sui tuoi sistemi? <a href="https://mp-software.org">mp-software.org</a></p>
+    <p>Il server è vero e si legge: <a href="https://github.com/framort/mcp-permessi">codice su GitHub</a>. La pagina non usa cookie e non conserva niente.</p>
+  </footer>
+</main>
+<p class="solo-lettore" id="annuncio" role="status"></p>
+</body>
+</html>

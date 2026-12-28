@@ -1,0 +1,317 @@
+@font-face{font-family:MPSans;font-weight:400;font-display:swap;src:url(font/sans-400.woff2) format('woff2')}
+@font-face{font-family:MPSans;font-weight:600;font-display:swap;src:url(font/sans-600.woff2) format('woff2')}
+@font-face{font-family:MPSans;font-weight:700;font-display:swap;src:url(font/sans-700.woff2) format('woff2')}
+@font-face{font-family:MPSerif;font-weight:700;font-display:swap;src:url(font/serif-700.woff2) format('woff2')}
+
+:root{
+  color-scheme:light dark;
+  --fondo:light-dark(#f6f3ed,#0a0f1e);
+  --scheda:light-dark(#fffefb,#131a2e);
+  --scheda-2:light-dark(#eeeae0,#1a2340);
+  --testo:light-dark(#12211b,#eef0f6);
+  --tenue:light-dark(#5d675f,#9aa5bd);
+  --bordo:light-dark(rgba(18,33,27,.10),rgba(255,255,255,.10));
+  --bordo-forte:light-dark(rgba(18,33,27,.24),rgba(255,255,255,.22));
+  --azione:light-dark(#14543F,#8FE3B8);
+  --su-azione:light-dark(#f6f3ed,#07231a);
+  --bene:light-dark(#14543F,#8FE3B8);
+  --male:light-dark(#bb2410,#ff8a76);
+  --ambra:light-dark(#8a5a00,#ffb547);
+  --filo:#e8301a;
+  --ombra:0 1px 2px rgba(0,0,0,.08),0 18px 44px -24px rgba(0,0,0,.4);
+  --serif:MPSerif,Georgia,serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font:400 16px/1.45 MPSans,system-ui,sans-serif;
+}
+:root[data-tema=giorno]{color-scheme:light}
+:root[data-tema=notte]{color-scheme:dark}
+*{box-sizing:border-box}
+/* sul telefono il fuoco da tastiera non deve finire sotto le richieste */
+html{scroll-padding:0 0 150px}
+body{margin:0;background:var(--fondo);color:var(--testo);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:1.25rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 span{font:600 .875rem MPSans,system-ui,sans-serif;letter-spacing:0;color:var(--tenue)}
+p,ol,ul,figure{margin:0;padding:0}
+a{color:var(--azione)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+small{font-size:.875rem}
+code{font-family:var(--mono);font-size:.84em}
+:focus-visible{outline:3px solid var(--azione);outline-offset:2px}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.salta{position:absolute;left:8px;top:-64px;z-index:30;background:var(--scheda);padding:12px 16px;border-radius:10px}
+.salta:focus{top:8px}
+
+.testata,main{width:100%;max-width:1760px;margin:0 auto;padding-inline:16px}
+.testata{display:flex;align-items:center;gap:16px;padding-block:12px}
+.marchio{display:flex;align-items:center;gap:10px;margin-right:auto}
+.marchio strong{display:block;font:700 1.125rem/1.1 var(--serif)}
+.marchio span span{display:block;font-size:.8125rem;color:var(--tenue);line-height:1.2}
+.giorno{display:none;color:var(--tenue);font-size:.9375rem}
+.tema,.quieto{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--bordo-forte);background:none;font-weight:600}
+
+.apertura{padding-block:4px 16px}
+h1{font-size:1.875rem}
+h1 span{display:block;color:var(--azione)}
+.promessa{margin-top:8px;font-size:1.0625rem;line-height:1.4;max-width:34em}
+.onesta{margin-top:8px;font-size:.875rem;color:var(--tenue);max-width:40em}
+.onesta strong{color:var(--testo);font-weight:600}
+
+.chi{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:56px}
+.chi legend{float:left;grid-column:1/-1;width:100%;font-weight:700;padding:0;margin-bottom:8px}
+.chi label{position:relative;display:flex;align-items:center;gap:6px;min-height:56px;padding:6px;border-radius:16px;border:1px solid var(--bordo-forte);background:var(--scheda);cursor:pointer}
+.chi label>span:last-child{min-width:0;line-height:1.15}
+.chi b{display:block}
+.chi small{display:block;color:var(--tenue);font-size:.75rem}
+.chi input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chi label:has(:checked){border-color:var(--azione);box-shadow:inset 0 0 0 2px var(--azione)}
+.chi label:has(:focus-visible){outline:3px solid var(--azione);outline-offset:2px}
+.tondo{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:700;color:#fff}
+.tondo.anna{background:#7a4a8c}
+.tondo.bruno{background:#1d6a8a}
+.tondo.carla{background:#8a5a1d}
+
+/* ---------- il banco: su telefono una colonna ---------- */
+.banco{display:flex;flex-direction:column;gap:16px;padding-bottom:24px}
+
+/* Il varco è sempre di notte: è la macchina, non la carta. */
+.varco{
+  color-scheme:dark;--testo:#eef0f6;--tenue:#a3adc4;--bene:#8FE3B8;--male:#ff8a76;--ambra:#ffb547;
+  --tono:var(--bene);
+  color:var(--testo);
+  background:light-dark(#111830,#151d36);border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.6);padding:12px 12px 10px;
+}
+.varco[data-tono=no]{--tono:var(--male)}
+.varco[data-tono=attesa]{--tono:var(--ambra)}
+.esito{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.verdetto{font:700 1.625rem/1.1 var(--serif);letter-spacing:-.015em;color:var(--tono)}
+.richiesta{font-size:.875rem;color:var(--tenue)}
+.perche{font-size:.9375rem;line-height:1.3;margin-top:8px;min-height:2.6em}
+
+/* il filo: in orizzontale sul telefono */
+.filo{list-style:none;display:flex;margin-top:12px;min-height:44px}
+.filo li{position:relative;flex:1;min-width:0;text-align:center}
+.filo li::before{content:'';position:absolute;top:10px;left:-50%;right:50%;height:3px;background:var(--filo)}
+.filo li:first-child::before{left:0}
+.filo li.oltre::before,.filo li.no~li::before,.filo li.attesa~li::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 4px,transparent 4px 8px)}
+.nodo{position:relative;z-index:1;display:block;width:23px;height:23px;margin:0 auto;border-radius:50%;background:#151d36;border:2px solid rgba(255,255,255,.3)}
+.nodo::after{content:'';position:absolute}
+.ok .nodo,.scritto .nodo{background:var(--bene);border-color:var(--bene)}
+.ok .nodo::after,.scritto .nodo::after{left:6px;top:2px;width:5px;height:10px;border:solid #07231a;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.no .nodo{background:var(--filo);border-color:var(--filo);box-shadow:0 0 0 5px rgba(232,48,26,.3)}
+.no .nodo::after{inset:3px;background:linear-gradient(45deg,transparent 43%,#fff 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#fff 43% 57%,transparent 57%)}
+.attesa .nodo{border-color:var(--ambra);box-shadow:0 0 0 5px rgba(255,181,71,.25)}
+.attesa .nodo::after{inset:5px;border-radius:50%;background:var(--ambra)}
+/* sul telefono si nomina solo la fermata che conta */
+.breve{position:absolute;top:28px;left:50%;transform:translateX(-50%);display:none;font-size:.8125rem;line-height:1.1;color:var(--tenue);white-space:nowrap}
+.filo li:first-child .breve{left:0;transform:none}
+.filo li:last-child .breve{left:auto;right:0;transform:none}
+.no .breve,.attesa .breve,.filo:not(:has(.no,.attesa)) li:last-child .breve{display:block}
+.no .breve{color:var(--male);font-weight:700}
+.attesa .breve{color:var(--ambra);font-weight:700}
+.filo .testo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- conversazione ---------- */
+.dialogo{display:flex;flex-direction:column;gap:12px}
+.messaggi{display:flex;flex-direction:column;gap:24px;overflow-y:auto;scrollbar-width:thin}
+.messaggi>*{flex:none}
+.turno{display:flex;flex-direction:column;gap:12px}
+.tu{display:flex;flex-direction:row-reverse;gap:8px;align-items:flex-start}
+.tu p{background:var(--azione);color:var(--su-azione);padding:10px 14px;border-radius:16px 4px 16px 16px;max-width:85%;font-weight:600}
+.lui{display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:min(100%,34rem)}
+.lui>p:first-child{background:var(--scheda);border:1px solid var(--bordo);padding:10px 14px;border-radius:4px 16px 16px 16px}
+.chiamata{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:.875rem;color:var(--tenue)}
+.chiamata small{font-weight:700;color:var(--bene)}
+.chiamata.no small{color:var(--male)}
+.chiamata code{color:var(--testo);overflow-wrap:anywhere}
+.server{font-weight:600;background:var(--scheda-2);padding:8px 14px;border-radius:10px}
+.server small{display:block;font-weight:400;color:var(--tenue)}
+.nota{font-size:.875rem;color:var(--tenue)}
+.scheda{align-self:stretch;background:var(--scheda);border:2px solid var(--ambra);border-radius:16px;padding:16px;box-shadow:var(--ombra)}
+.scheda.chiusa{border:1px solid var(--bordo-forte);box-shadow:none}
+.scheda .da{font-size:.875rem;font-weight:700;color:var(--ambra)}
+.scheda.chiusa .da{color:var(--tenue)}
+.scheda .titolo{font:700 1.375rem/1.2 var(--serif);margin-top:2px}
+.scheda .cosa{color:var(--tenue);margin-top:4px}
+.salto{display:flex;align-items:center;gap:20px;margin:12px 0}
+.salto span{display:flex;flex-direction:column}
+.salto small{color:var(--tenue)}
+.salto b{font:700 3rem/1 var(--serif)}
+.salto i{font-style:normal;font-size:2rem;color:var(--tenue)}
+.salto .dopo b{color:var(--bene)}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scelte button{min-height:48px;border-radius:99px;font-weight:700;border:1px solid var(--bordo-forte);background:none}
+.scelte .si{background:var(--azione);border-color:var(--azione);color:var(--su-azione)}
+.deciso{font-weight:700}
+.scheda .piccolo{margin-top:10px;font-size:.8125rem;color:var(--tenue)}
+.estratto{list-style:none;align-self:stretch;background:var(--scheda);border:1px solid var(--bordo);border-radius:10px;padding:4px 12px;font-size:.875rem}
+.estratto li{display:grid;grid-template-columns:3.2em 3.6em 1fr auto;gap:8px;padding:6px 0}
+.estratto li+li{border-top:1px solid var(--bordo)}
+.estratto li>span:first-child{color:var(--tenue)}
+.estratto .negato b,.estratto .fallito b{color:var(--male)}
+
+/* le richieste: su telefono restano sotto il pollice */
+.richieste{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--scheda);border-top:1px solid var(--bordo-forte);padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px -18px rgba(0,0,0,.45)}
+.richieste h3{font-size:.8125rem;color:var(--tenue);padding:0 16px 6px}
+.bottoni{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:3px 16px}
+.bottoni button{text-align:left;min-height:48px;padding:4px 12px;border-radius:12px;border:1px solid var(--bordo-forte);background:var(--fondo);line-height:1.15}
+.bottoni b{display:block;font-size:.9375rem}
+.bottoni small{display:block;font-size:.75rem;color:var(--tenue)}
+.bottoni button:hover{border-color:var(--azione)}
+.bottoni button:active{background:var(--scheda-2)}
+.richieste:not(.tutte) .bottoni button:nth-child(n+4):not(.altre){display:none}
+.bottoni .altre{border-style:dashed}
+.richieste.tutte{max-height:80vh;overflow-y:auto}
+body{padding-bottom:160px}
+
+/* sul telefono lo spazio è poco: il titolo resta solo per chi ascolta, e ciò che scorre via sfuma */
+@media (max-width:899px){
+  .dialogo h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .messaggi.scorsa{-webkit-mask-image:linear-gradient(transparent,#000 36px);mask-image:linear-gradient(transparent,#000 36px)}
+}
+
+/* ---------- magazzino e registro ---------- */
+.magazzino,.registro{background:var(--scheda);border:1px solid var(--bordo);border-radius:16px;padding:16px;box-shadow:var(--ombra)}
+table{width:100%;border-collapse:collapse}
+#giacenze{margin-top:8px;table-layout:fixed;min-height:232px}
+#giacenze th,#giacenze td{padding:8px 4px;border-bottom:1px solid var(--bordo);text-align:right;vertical-align:top}
+#giacenze tbody tr:last-child>*{border-bottom:0}
+#giacenze th:first-child{text-align:left;width:31%}
+#giacenze thead th{font-size:.8125rem;vertical-align:bottom;font-weight:700}
+#giacenze small{display:block;font-weight:400;font-size:.6875rem;color:var(--tenue);line-height:1.2}
+#giacenze .aperto{color:var(--bene)}
+#giacenze td{font:700 1.375rem/1.2 var(--serif)}
+#giacenze td small{font-family:MPSans,system-ui,sans-serif}
+#giacenze td.diversa{color:var(--bene)}
+#giacenze td.appena{animation:appena 1.6s ease-out}
+@keyframes appena{from{background:light-dark(#bfe8d2,#1f5a43)}}
+
+.testa-registro{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.testa-registro p{color:var(--tenue);font-size:.9375rem}
+.testa-registro .conta{color:var(--testo);font-weight:600}
+#righe{min-height:320px;display:block}
+#righe thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#righe tbody{display:block}
+#righe tr{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:'quando persona dove stato' 'strumento strumento strumento strumento' 'motivo motivo motivo motivo';gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--bordo)}
+#righe td{padding:0;min-width:0}
+.quando{grid-area:quando;color:var(--tenue)}
+.persona{grid-area:persona;font-weight:600;display:flex;align-items:center;gap:6px}
+.persona .tondo{width:22px;height:22px;font-size:.75rem}
+.dove{grid-area:dove;color:var(--tenue)}
+.strumento{grid-area:strumento;overflow-wrap:anywhere}
+.stato{grid-area:stato;justify-self:end}
+.motivo{grid-area:motivo;font-size:.9375rem;color:var(--tenue)}
+.stato span{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.8125rem;font-weight:700;border:1px solid var(--bordo-forte)}
+.confermato .stato span{background:var(--azione);color:var(--su-azione);border-color:var(--azione)}
+.permesso .stato span{color:var(--bene)}
+.negato .stato span,.fallito .stato span{color:var(--male);border-color:currentColor}
+.negato .motivo,.fallito .motivo{color:var(--male)}
+.annullato .stato span{color:var(--ambra)}
+.sotto-registro{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+[hidden]{display:none!important}
+
+footer{border-top:1px solid var(--bordo);padding-block:24px 32px;color:var(--tenue);font-size:.9375rem;display:flex;flex-direction:column;gap:8px}
+.invito{color:var(--testo);font-size:1.0625rem}
+.invito a{font-weight:700;white-space:nowrap}
+
+@media (max-width:370px){
+  h1{font-size:1.625rem}
+  .tondo{width:28px;height:28px}
+  .chi label{flex-direction:column;gap:2px;text-align:center;padding:8px 2px}
+  .magazzino{padding:16px 10px}
+  #giacenze th:first-child{width:27%}
+  #giacenze thead th{font-size:.75rem}
+  #giacenze th,#giacenze td{padding-inline:2px}
+}
+
+/* ---------- computer ---------- */
+@media (min-width:900px){
+  html{scroll-padding:0}
+  body{padding-bottom:0}
+  .testata,main{padding-inline:32px}
+  .giorno{display:block}
+  .apertura{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:4px 20px}
+  h1{font-size:clamp(2.25rem,3.3vw,3.5rem)}
+  .promessa{margin:0;font-size:1.25rem}
+  .onesta{margin-top:8px}
+  .chi{display:flex;align-items:center;flex-wrap:wrap}
+  .chi legend{width:auto;margin:0 8px 0 0}
+  .chi label{min-width:200px;padding-inline:12px}
+
+  .banco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:'dialogo varco' 'dialogo magazzino' 'registro registro';grid-template-rows:auto auto auto;gap:20px}
+  .varco{grid-area:varco;position:relative;padding:24px 28px}
+  .magazzino{grid-area:magazzino;padding:20px 28px}
+  .registro{grid-area:registro;padding:24px 28px}
+  /* la corsia tiene la conversazione ferma accanto al varco senza coprire il registro */
+  .corsia{grid-area:dialogo}
+  .dialogo{position:sticky;top:16px;align-self:start;height:calc(100vh - 32px);min-height:700px;max-height:1100px;background:var(--scheda);border:1px solid var(--bordo);border-radius:24px;box-shadow:var(--ombra);overflow:hidden;gap:0}
+  .dialogo h2{padding:20px 24px 12px;border-bottom:1px solid var(--bordo)}
+  .messaggi{flex:1;min-height:0;overflow-y:auto;padding:20px 24px;scrollbar-width:thin}
+  .messaggi:focus-visible{outline-offset:-3px}
+  .messaggi .lui>p:first-child{background:var(--fondo)}
+  .richieste{position:static;box-shadow:none;background:var(--scheda-2);padding:12px 0 16px;border-bottom:1px solid var(--bordo)}
+  .richieste h3{padding:0 24px 8px}
+  .richieste .bottoni{padding:0 24px;gap:8px}
+  .bottoni button{background:var(--scheda)}
+  .richieste:not(.tutte) .bottoni button:nth-child(n+4):not(.altre){display:block}
+  .bottoni .altre{display:none}
+  .bottoni .r-raffica{grid-column:1/-1}
+  .bottoni button{min-height:48px;padding-inline:12px}
+  .bottoni b{font-size:.9375rem;line-height:1.2}
+
+  .verdetto{font-size:clamp(2.25rem,3.2vw,3.25rem)}
+  .esito{flex-direction:column;gap:4px}
+  .richiesta{font-size:1.0625rem}
+  /* il filo scende: ogni controllo è una fermata */
+  .filo{flex-direction:column;margin-top:20px;min-height:490px}
+  .filo li{flex:none;display:grid;grid-template-columns:23px minmax(0,1fr);gap:16px;text-align:left;padding-bottom:14px}
+  /* qui ogni tratto parte dal suo nodo e scende fino al successivo */
+  .filo li::before,.filo li:first-child::before{top:23px;bottom:0;left:10px;right:auto;width:3px;height:auto;background:var(--filo)}
+  .filo li:last-child::before{display:none}
+  .filo li.no::before,.filo li.no~li::before,.filo li.attesa::before,.filo li.attesa~li::before,.filo li:has(+.oltre)::before{background:repeating-linear-gradient(rgba(255,255,255,.22) 0 4px,transparent 4px 8px)}
+  .filo li.oltre::before{background:repeating-linear-gradient(rgba(255,255,255,.22) 0 4px,transparent 4px 8px)}
+  .nodo{margin:0}
+  .filo .breve{display:none}
+  .filo .testo{position:static;width:auto;height:auto;overflow:visible;clip-path:none;line-height:1.3}
+  .testo b{display:block;font-size:1.0625rem;font-weight:600}
+  .testo small{display:block;color:var(--tenue)}
+  .no .testo b{color:var(--male);font-weight:700}
+  .attesa .testo b{color:var(--ambra);font-weight:700}
+  .oltre .testo b{color:var(--tenue);font-weight:400}
+  .perche{display:none}
+
+  .testa-registro{flex-direction:row;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .testa-registro .conta{margin-left:auto}
+  #righe{display:table;min-height:0}
+  #righe thead{position:static;width:auto;height:auto;clip-path:none;display:table-header-group}
+  #righe tbody{display:table-row-group}
+  #righe tr{display:table-row}
+  #righe th{text-align:left;font-size:.8125rem;color:var(--tenue);font-weight:600;padding:8px 12px 6px 0}
+  #righe td{display:table-cell;padding:9px 12px 9px 0;border-top:1px solid var(--bordo);vertical-align:middle;white-space:nowrap}
+  #righe td.motivo{white-space:normal;width:40%}
+  #righe td.persona .tondo{margin-right:8px;vertical-align:middle}
+  .stato{justify-self:auto}
+
+  footer{flex-direction:row;justify-content:space-between;flex-wrap:wrap;align-items:baseline}
+}
+@media (min-width:1800px){
+  :root{font-size:18px}
+}
+
+/* la richiesta attraversa il varco, una fermata alla volta */
+@media (prefers-reduced-motion:no-preference){
+  .pronta .filo li{animation:fermata .28s ease-out backwards}
+  .pronta .filo li:nth-child(2){animation-delay:.09s}
+  .pronta .filo li:nth-child(3){animation-delay:.18s}
+  .pronta .filo li:nth-child(4){animation-delay:.27s}
+  .pronta .filo li:nth-child(5){animation-delay:.36s}
+  .pronta .filo li:nth-child(6){animation-delay:.45s}
+  .pronta .filo li:nth-child(7){animation-delay:.54s}
+  .pronta .filo li:nth-child(8){animation-delay:.63s}
+  .pronta .filo li:nth-child(9){animation-delay:.72s}
+  .pronta .turno:last-child{animation:fermata .3s ease-out}
+}
+@keyframes fermata{from{opacity:0;transform:translateY(-4px)}}
