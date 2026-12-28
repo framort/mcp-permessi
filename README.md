@@ -6,6 +6,12 @@
 
 Un server [MCP](https://modelcontextprotocol.io) vero e funzionante, costruito con l’SDK ufficiale Python, sopra un **magazzino inventato**. Serve a mostrare, in poche righe leggibili, come si mette un assistente AI davanti a dei dati senza dargli carta bianca.
 
+## Provala nel browser
+
+**[Provala nel browser](https://framort.github.io/mcp-permessi/)**: scegli chi sei, tocca una richiesta e guarda ogni controllo, la domanda di conferma e il registro. Non si installa niente. Lì l’assistente è **simulato**, con risposte preparate; le regole sono quelle del server.
+
+[![La pagina di prova: a sinistra la conversazione con la domanda di conferma, a destra i controlli uno per uno](immagini/pagina.jpg)](https://framort.github.io/mcp-permessi/)
+
 ## Provalo
 
 Serve Python 3.11 o più recente.
@@ -34,7 +40,7 @@ L’ultimo comando è la demo. Avvia il server come processo separato, fa una ri
 - **Identità per persona**: la fissa la chiave con cui si avvia il server, non quello che scrive l’assistente. Il server conserva solo l’impronta della chiave.
 - **Anteprima, poi conferma**: l’anteprima non modifica niente e rilascia un codice che vale una volta, scade ed è legato a chi l’ha chiesta. La conferma fa comparire una domanda alla persona.
 - **Registro**: ogni chiamata a uno strumento, anche quelle rifiutate. I testi liberi non vengono scritti.
-- **Limite**: 30 richieste al minuto per persona (valore di esempio).
+- **Limite**: 30 richieste al minuto per persona (valore di esempio). Una conferma conta una volta sola, anche se la risposta arriva con un secondo messaggio.
 - **Vietato per difetto**: ciò che non è scritto nelle regole è negato.
 
 ## Come funziona
@@ -92,6 +98,15 @@ La conferma usa la funzione MCP chiamata *elicitation*. Se l’assistente non la
 ```
 
 Le prove parlano col server attraverso il protocollo e tentano di aggirarlo: identità dichiarata negli argomenti, nome del sistema scritto in modo diverso, codice riusato, inventato, scaduto o di un’altra persona, dati cambiati mentre si decide, quantità non valide, strumenti inesistenti, troppe richieste.
+
+### La pagina di prova
+
+La pagina (cartella [`pagina`](pagina)) non ha una copia a mano delle regole: legge `regole.json`, esportato dal server. Un test in Node controlla che risponda come il server, e `pytest` che il file esportato sia aggiornato.
+
+```bash
+node --test tests/pagina.test.mjs      # serve Node 24
+python strumenti/esporta_regole.py     # dopo aver cambiato le regole
+```
 
 ## Cosa questo esempio non fa
 
