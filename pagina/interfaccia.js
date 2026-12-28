@@ -174,7 +174,7 @@ function raffica() {
 /* ---------- conversazione ---------- */
 
 const tondo = (p) => el('span', { class: `tondo ${p}`, 'aria-hidden': 'true' }, PERSONE[p].nome[0]);
-const nomeDi = (p) => PERSONE[p]?.nome ?? '—';
+const nomeDi = (p) => PERSONE[p]?.nome ?? 'sconosciuto';
 let turno;
 
 function domanda(testo) {
@@ -310,7 +310,7 @@ function disegnaRegistro() {
       [['quando', ora(v.quando)],
         ['persona', [v.persona ? tondo(v.persona) : null, nomeDi(v.persona)]],
         ['strumento', el('code', {}, v.strumento)],
-        ['dove', v.sistema ?? '—'],
+        ['dove', v.sistema ?? 'non indicato'],
         ['stato', el('span', {}, v.esito)],
         ['motivo', v.motivo]].map(([classe, dentro]) => el('td', { class: classe, role: 'cell' }, dentro))))));
   const respinte = righe.filter((v) => v.esito === 'negato').length;
