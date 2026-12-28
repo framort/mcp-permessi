@@ -262,3 +262,34 @@ def test_la_demo_parte_con_un_comando_e_mostra_si_no_e_registro():
     assert esito.returncode == 0, esito.stderr
     for atteso in ("✅", "⛔", "Confermi la modifica?", "si scrive solo sullo sviluppo", "confermato", "Il registro"):
         assert atteso in esito.stdout
+
+
+async def test_una_conferma_conta_una_volta_sola_nel_limite(registro, magazzino):
+    # La risposta della persona torna con un secondo messaggio del protocollo: la richiesta è la stessa.
+    limite = Limite(massimo=2, finestra=60)
+    async with collega(registro, magazzino, persona=Persona(), limite=limite) as client:
+        risultato = await conferma(client, await anteprima(client))
+
+    assert not risultato.is_error, risposta(risultato)
+    assert magazzino.giacenze["sviluppo"]["ART-002"] == 20
+
+
+async def test_il_secondo_passaggio_gratis_vale_una_volta_e_solo_per_quella_conferma(registro, magazzino):
+    # «inputResponses» lo scrive il client: non deve diventare il modo di scavalcare il limite.
+    limite = Limite(massimo=3, finestra=60)
+    finta = {"altro": ElicitResult(action="decline")}
+    async with collega(registro, magazzino, persona=Persona(), limite=limite) as client:
+        for _ in range(3):  # su uno strumento qualunque si conta come sempre
+            await client.session.call_tool("cancella_tutto", {}, input_responses=finta)
+        assert "troppe richieste" in risposta(await client.call_tool("cerca_articoli", {"sistema": "sviluppo"}))
+
+    limite = Limite(massimo=3, finestra=60)
+    async with collega(registro, magazzino, persona=Persona(), limite=limite) as client:
+        argomenti = {"codice_conferma": await anteprima(client)}  # 1
+        esiti_grezzi = [await client.session.call_tool("conferma_rettifica", argomenti, allow_input_required=True)]  # 2
+        for _ in range(3):  # la prima è la risposta attesa (gratis), poi si torna a contare
+            esiti_grezzi.append(await client.session.call_tool(
+                "conferma_rettifica", argomenti, input_responses=finta, allow_input_required=True))
+
+    assert [e.result_type for e in esiti_grezzi[:3]] == ["input_required"] * 3
+    assert "troppe richieste" in risposta(esiti_grezzi[3])

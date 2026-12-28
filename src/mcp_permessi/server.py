@@ -46,6 +46,7 @@ def crea_server(
     nome = persona.nome if persona else None
     deposito = magazzino or Magazzino()
     freno = limite or Limite()
+    in_domanda: set[tuple[str, str]] = set()  # conferme già contate, in attesa della risposta
 
     async def controllo(ctx, call_next):
         if ctx.method != "tools/call":
@@ -70,7 +71,15 @@ def crea_server(
             sistema=sistema,
         )
 
-        if not freno.consenti(nome):
+        # Con le versioni recenti del protocollo la risposta della persona torna con un secondo messaggio.
+        # È la stessa richiesta: non si conta due volte. Il campo lo scrive il client, quindi vale solo
+        # per una conferma che il server ha davvero lasciato in sospeso, e una volta sola.
+        attesa = (nome, str(argomenti.get("codice_conferma"))) if strumento == "conferma_rettifica" else None
+        gia_contata = bool(parametri.get("inputResponses")) and attesa in in_domanda
+        if gia_contata:
+            in_domanda.discard(attesa)
+
+        if not gia_contata and not freno.consenti(nome):
             motivo = "troppe richieste, riprova più tardi"
         else:
             decisione = decidi(persona, strumento, sistema)
@@ -79,7 +88,6 @@ def crea_server(
                 motivo = "codice di conferma non valido, scaduto o già usato"
 
         # Prima si scrive, poi si esegue: se il registro non è scrivibile, non succede niente.
-        # Con le versioni recenti del protocollo la risposta della persona torna con una seconda richiesta.
         ammesso = "risposta della persona" if parametri.get("inputResponses") else "consentito"
         registro.annota(**voce, esito="negato" if motivo else "permesso", motivo=motivo or ammesso)
         if motivo:
@@ -95,6 +103,8 @@ def crea_server(
             raise
         if _campo(risultato, "is_error", "isError"):
             registro.annota(**voce, esito="fallito", motivo="lo strumento ha risposto con un errore")
+        if attesa and not parametri.get("inputResponses") and _campo(risultato, "result_type", "resultType") == "input_required":
+            in_domanda.add(attesa)
         return risultato
 
     server = MCPServer("magazzino-con-permessi", middleware=[controllo])
