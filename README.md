@@ -2,7 +2,7 @@
 
 **Un assistente AI chiede. Il server decide, chiede conferma alla persona e annota tutto.**
 
-![La demo: una richiesta ammessa, una respinta e il registro](immagini/copertina.png)
+![La demo: una richiesta ammessa, una respinta e il registro](immagini/copertina.jpg)
 
 Un server [MCP](https://modelcontextprotocol.io) vero e funzionante, costruito con l’SDK ufficiale Python, sopra un **magazzino inventato**. Serve a mostrare, in poche righe leggibili, come si mette un assistente AI davanti a dei dati senza dargli carta bianca.
 
