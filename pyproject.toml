@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-permessi"
+version = "1.0.0"
+description = "Server MCP su un magazzino inventato: identità, ruoli, anteprima e conferma, registro, limite di richieste"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["mcp==2.4.1"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+mcp-permessi = "mcp_permessi.server:main"
+mcp-permessi-demo = "mcp_permessi.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
